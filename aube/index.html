@@ -1,0 +1,244 @@
+<title>nail salon aube｜サンプル</title>
+<style>
+  :root{
+    --cream:#f6f1ec;
+    --paper:#fffdfb;
+    --greige:#ece3da;
+    --greige-2:#e2d6ca;
+    --rose:#b98d8a;
+    --rose-deep:#9a6d6a;
+    --sage:#a9ae9b;
+    --ink:#4f4641;
+    --ink-soft:#8b807a;
+    --ink-faint:#a99f97;
+    --line:rgba(79,70,65,.14);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;background:var(--cream);color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Meiryo",system-ui,sans-serif;
+    line-height:1.9;-webkit-font-smoothing:antialiased;letter-spacing:.02em;
+  }
+  .serif{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","MS PMincho",serif;}
+  .wrap{max-width:640px;margin:0 auto;padding:0 26px;}
+  .label{font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--rose-deep);}
+
+  /* nav */
+  nav{position:fixed;top:0;left:0;right:0;z-index:20;background:transparent;
+    border-bottom:1px solid transparent;transition:background .35s ease,border-color .35s ease;}
+  nav.scrolled{background:rgba(246,241,236,.9);backdrop-filter:blur(8px);border-bottom-color:var(--line);}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;}
+  nav .logo{font-size:1.15rem;letter-spacing:.24em;color:#fff;transition:color .35s ease;}
+  nav .links{display:flex;gap:20px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.85);transition:color .35s ease;}
+  nav .links a{color:inherit;text-decoration:none;}
+  nav.scrolled .logo{color:var(--ink);}
+  nav.scrolled .links{color:var(--ink-soft);}
+  @media(max-width:520px){nav .links{display:none;}}
+
+  /* hero */
+  .hero{position:relative;text-align:center;min-height:100vh;min-height:100svh;
+    display:flex;align-items:center;justify-content:center;padding:96px 0 74px;overflow:hidden;
+    background-color:#9aa093;
+    background-image:url("images/hero.jpg");
+    background-size:contain;background-repeat:no-repeat;background-position:center;}
+  .hero::before{content:"";position:absolute;inset:0;z-index:0;
+    background:linear-gradient(180deg, rgba(52,48,62,.32) 0%, rgba(52,48,62,.10) 38%, rgba(44,42,56,.50) 100%);}
+  .hero .wrap{position:relative;z-index:1;}
+  .hero .label{color:#fff;opacity:.92;}
+  .hero .en{font-size:clamp(3.1rem,13vw,4.6rem);letter-spacing:.12em;line-height:1;margin:.2em 0 .3em;font-weight:400;color:#fff;
+    text-shadow:0 2px 24px rgba(0,0,0,.25);}
+  .hero .tag{font-size:1.06rem;color:#fff;margin:0 0 .2em;text-shadow:0 1px 14px rgba(0,0,0,.3);}
+  .hero .tag2{font-size:.92rem;color:rgba(255,255,255,.88);margin:.1em 0 1.7em;text-shadow:0 1px 14px rgba(0,0,0,.3);}
+  .hero .meta{display:inline-flex;gap:14px;font-size:.72rem;letter-spacing:.14em;color:#fff;
+    border-top:1px solid rgba(255,255,255,.45);border-bottom:1px solid rgba(255,255,255,.45);padding:.7em 0;flex-wrap:wrap;justify-content:center;text-shadow:0 1px 10px rgba(0,0,0,.3);}
+  .hero .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:1;
+    font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.8);}
+
+  .btn{display:inline-block;background:var(--rose-deep);color:#fff;text-decoration:none;
+    font-size:.86rem;letter-spacing:.14em;padding:.95em 2.2em;border-radius:999px;
+    transition:transform .2s ease,background .2s ease;}
+  .btn:hover{background:#875c59;transform:translateY(-1px);}
+  .btn.ghost{background:transparent;color:var(--rose-deep);border:1px solid var(--rose);}
+  .btn.ghost:hover{background:var(--paper);}
+
+  section{padding:56px 0;}
+  .sec-head{text-align:center;margin-bottom:34px;}
+  .sec-head .label{display:block;margin-bottom:.7em;}
+  .sec-head h2{font-size:1.7rem;font-weight:400;letter-spacing:.06em;margin:0;}
+
+  .concept{background:var(--paper);}
+  .concept p{text-align:center;font-size:1.08rem;line-height:2.3;margin:0;color:var(--ink);}
+  .concept .sm{font-size:.92rem;color:var(--ink-soft);line-height:2;margin-top:1.4em;}
+
+  /* menu */
+  .menu-list{display:grid;gap:2px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+  .menu-list .row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+    background:var(--paper);padding:17px 20px;}
+  .menu-list .row .nm{font-size:1rem;}
+  .menu-list .row .nm small{display:block;font-size:.76rem;color:var(--ink-faint);letter-spacing:.02em;margin-top:.15em;}
+  .menu-list .row .pr{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:1.05rem;color:var(--rose-deep);white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .menu-note{text-align:center;font-size:.8rem;color:var(--ink-faint);margin-top:14px;}
+
+  /* gallery */
+  .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .gal .tile{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;
+    display:flex;align-items:flex-end;padding:12px;}
+  .gal .tile span{position:relative;z-index:1;font-size:.66rem;letter-spacing:.12em;color:#fff;
+    text-transform:uppercase;opacity:.9;}
+  .gal .t1{background:linear-gradient(150deg,#e7cfc9,#caa8a3);}
+  .gal .t2{background:linear-gradient(150deg,#dcd8c6,#b3b49b);}
+  .gal .t3{background:linear-gradient(150deg,#e9dcd2,#cbb6a4);}
+  .gal .t4{background:linear-gradient(150deg,#d9c3c6,#b795a0);}
+  .gal .t5{background:linear-gradient(150deg,#e4ddd4,#c1c3b4);}
+  .gal .t6{background:linear-gradient(150deg,#efe1d6,#d8bfae);}
+  .gal-cap{text-align:center;font-size:.78rem;color:var(--ink-faint);margin-top:14px;}
+
+  /* info */
+  .info{background:var(--paper);}
+  .info-grid{display:grid;gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .info-grid .r{display:flex;gap:18px;background:var(--paper);padding:15px 4px;}
+  .info-grid .r .k{flex:none;width:6.5em;font-size:.76rem;letter-spacing:.14em;color:var(--rose-deep);padding-top:.15em;}
+  .info-grid .r .v{font-size:.95rem;color:var(--ink);}
+  .info-grid .r .v small{color:var(--ink-soft);}
+
+  /* cta */
+  .cta{text-align:center;background:
+      radial-gradient(90% 120% at 50% 0%, #efdcd6 0%, var(--cream) 60%);}
+  .cta h2{font-size:1.5rem;font-weight:400;letter-spacing:.05em;margin:0 0 .5em;}
+  .cta p{color:var(--ink-soft);font-size:.95rem;margin:0 0 1.8em;}
+  .cta .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+
+  footer{text-align:center;padding:40px 26px 46px;border-top:1px solid var(--line);}
+  footer .logo{font-size:1.1rem;letter-spacing:.24em;margin-bottom:.5em;}
+  footer .sns{font-size:.72rem;letter-spacing:.16em;color:var(--ink-soft);}
+  footer .sample{margin-top:22px;font-size:.72rem;color:var(--ink-faint);
+    background:var(--greige);display:inline-block;padding:.5em 1.2em;border-radius:999px;letter-spacing:.06em;}
+
+  .fade{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease;}
+  .fade.in{opacity:1;transform:none;}
+  @media(prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none;}}
+</style>
+
+<nav>
+  <div class="wrap">
+    <div class="logo serif">aube</div>
+    <div class="links">
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#info">Info</a>
+      <a href="#reserve">Reserve</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="label">private nail salon</p>
+    <h1 class="en serif">aube</h1>
+    <p class="tag serif">指先に、静かな余白を。</p>
+    <p class="tag2">透明感をまとう、大人のニュアンスネイル。</p>
+    <div class="meta">
+      <span>完全予約制</span><span>自宅プライベートサロン</span><span>韓国風 / ニュアンス</span>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll</div>
+</header>
+
+<section class="concept fade">
+  <div class="wrap">
+    <p class="serif">季節を写す指先を、<br>あなたのペースで。</p>
+    <p class="sm">おひとりのための、静かなプライベート空間。<br>その日の気分と、肌なじみに寄り添うデザインを、丁寧にご提案します。</p>
+  </div>
+</section>
+
+<section id="menu" class="fade">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">Menu</span>
+      <h2 class="serif">メニュー・料金</h2>
+    </div>
+    <div class="menu-list">
+      <div class="row"><div class="nm">ワンカラー<small>シンプルに、指先を整える</small></div><div class="pr">¥5,500</div></div>
+      <div class="row"><div class="nm">ニュアンスネイル<small>その日の肌に寄り添う一点もの</small></div><div class="pr">¥7,700</div></div>
+      <div class="row"><div class="nm">韓国風デザイン / マグネット<small>透明感のあるトレンドデザイン</small></div><div class="pr">¥8,800</div></div>
+      <div class="row"><div class="nm">フット ワンカラー<small>素足の季節に</small></div><div class="pr">¥6,600</div></div>
+      <div class="row"><div class="nm">ケア・オフのみ<small>甘皮ケア / 付け替え</small></div><div class="pr">¥2,200〜</div></div>
+    </div>
+    <p class="menu-note">※ 表示は税込の目安です。デザインにより変動する場合がございます。</p>
+  </div>
+</section>
+
+<section id="gallery" class="fade">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">Gallery</span>
+      <h2 class="serif">デザインギャラリー</h2>
+    </div>
+    <div class="gal">
+      <div class="tile t1"><span>nuance</span></div>
+      <div class="tile t2"><span>seasonal</span></div>
+      <div class="tile t3"><span>one color</span></div>
+      <div class="tile t4"><span>korean</span></div>
+      <div class="tile t5"><span>magnet</span></div>
+      <div class="tile t6"><span>foot</span></div>
+    </div>
+    <p class="gal-cap">※ 写真は仮のイメージです（実際はお店の作品写真が入ります）</p>
+  </div>
+</section>
+
+<section id="info" class="info fade">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">Information</span>
+      <h2 class="serif">ご案内</h2>
+    </div>
+    <div class="info-grid">
+      <div class="r"><div class="k">営業時間</div><div class="v">10:00 – 19:00 <small>（最終受付 17:30）</small></div></div>
+      <div class="r"><div class="k">定休日</div><div class="v">不定休</div></div>
+      <div class="r"><div class="k">場所</div><div class="v">最寄り駅より徒歩5分 <small>（ご予約時に詳細をお伝えします）</small></div></div>
+      <div class="r"><div class="k">お支払い</div><div class="v">現金 / 各種QR決済</div></div>
+      <div class="r"><div class="k">ご予約</div><div class="v">LINE・ネット予約より24時間受付</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="reserve" class="cta fade">
+  <div class="wrap">
+    <h2 class="serif">ご予約</h2>
+    <p>初めての方も、お気軽にどうぞ。<br>ご相談だけでも承っています。</p>
+    <div class="btns">
+      <a href="#" class="btn">LINEで予約する</a>
+      <a href="#" class="btn ghost">ネット予約</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo serif">aube</div>
+  <div class="sns">Instagram ／ @aube_nail</div>
+  <div class="sample">※ これはサンプルサイトです（架空のサロン）</div>
+</footer>
+
+<script>
+  (function(){
+    var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var els=document.querySelectorAll(".fade");
+    if("IntersectionObserver"in window&&!reduce){
+      var io=new IntersectionObserver(function(es){
+        es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});
+      },{threshold:.12});
+      els.forEach(function(el){io.observe(el);});
+    }else{els.forEach(function(el){el.classList.add("in");});}
+    // smooth anchor scroll
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener("click",function(ev){
+        var t=document.querySelector(a.getAttribute("href"));
+        if(t){ev.preventDefault();t.scrollIntoView({behavior:reduce?"auto":"smooth"});}
+      });
+    });
+    // nav solidifies on scroll
+    var navEl=document.querySelector("nav");
+    function onScroll(){ if(window.scrollY>40){navEl.classList.add("scrolled");}else{navEl.classList.remove("scrolled");} }
+    window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+  })();
+</script>
